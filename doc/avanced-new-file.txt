@@ -1,0 +1,69 @@
+*advanced-new-file.txt*   Create files and nested folders via Telescope
+
+==============================================================================
+CONTENTS                                          *advanced-new-file-contents*
+
+  1. Introduction .......................... |advanced-new-file-intro|
+  2. Requirements .......................... |advanced-new-file-requirements|
+  3. Configuration ......................... |advanced-new-file-config|
+  4. Commands & Usage ...................... |advanced-new-file-usage|
+  5. Path Resolution Rules ................. |advanced-new-file-paths|
+
+==============================================================================
+1. INTRODUCTION                                      *advanced-new-file-intro*
+
+`advanced-new-file` is a Neovim plugin inspired by the VS Code extension
+`patbenatar.advanced-new-file`. It uses Telescope to fuzzy-find directories in
+your workspace and prompts you for a new file or nested folder path relative
+to the selected directory.
+
+==============================================================================
+2. REQUIREMENTS                               *advanced-new-file-requirements*
+
+- Neovim (v0.13.0 target)
+- `nvim-telescope/telescope.nvim`
+- `nvim-lua/plenary.nvim`
+- Optional: `fd` (falls back to `find` if unavailable)
+
+==============================================================================
+3. CONFIGURATION                                     *advanced-new-file-config*
+
+Call `setup()` with your preferred options (optional—defaults work out of the
+box when using `:AdvancedNewFile`): >lua
+
+    require("advanced-new-file").setup({
+      -- Global normal-mode keymap to open the picker.
+      -- Set to `false` to disable the default keymap.
+      keymap = "<leader>an",
+
+      -- Directory names or patterns to exclude from the picker.
+      -- Note: Providing this list replaces the defaults.
+      exclude_dirs = { ".git", "node_modules" },
+    })
+<
+
+==============================================================================
+4. COMMANDS & USAGE                                   *advanced-new-file-usage*
+
+*:AdvancedNewFile*
+    Opens the Telescope directory picker. Select a directory (including `.`
+    for the workspace root) and press `<CR>`. A prompt will appear where you
+    can enter the path to create.
+
+Default keymap:
+    `<leader>an`    Runs `:AdvancedNewFile` in normal mode.
+
+==============================================================================
+5. PATH RESOLUTION RULES                              *advanced-new-file-paths*
+
+All inputs resolve relative to the directory selected in Telescope:
+
+- `filename.ext`              Creates `<selected_dir>/filename.ext` and opens it.
+- `some/path/`                Creates `<selected_dir>/some/path/` (folder only).
+- `/some/path/`               Same as above (leading `/` is stripped).
+- `some/path/filename.ext`    Creates missing parent directories + file, opens it.
+- `/some/path/filename.ext`   Same as above (leading `/` is stripped).
+
+If the target file already exists, it is opened without being overwritten.
+
+vim:tw=78:ts=8:ft=help:norl:

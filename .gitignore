@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor swap, backup, and undo files
+*.swp
+*.swo
+*~
+*.un~
+.netrwhist
+
+# Local Neovim / Lua LSP config
+.nvim.lua
+.luarc.json
+
+# Generated Vim help tags (if you ever use doc/ instead of docs/)
+doc/tags
+
+# Local tooling / temp files
+*.log
+.cache/
